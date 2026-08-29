@@ -1,0 +1,5 @@
+metric,development_cohort_lobo,external_full_test_set,gap_or_degradation
+"Mean Absolute Error (MAE, minutes)",35.8,90.18529588191797,54.38529588191797
+"Root Mean Squared Error (RMSE, minutes)",47.2,107.42593362530532,60.225933625305316
+Coefficient of Determination (R2),0.28,-8.285636415542951,-8.56563641554295
+Relative Cost Reduction vs RTF (% in Medium Scenario),82.64,82.64462809917356,0.004628099173558553

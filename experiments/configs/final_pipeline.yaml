@@ -1,0 +1,161 @@
+# ==============================================================================
+# STEP 8: Final Frozen Pipeline Configuration
+# "AI-Driven Predictive Maintenance Decision Support for Rolling Bearings"
+#
+# This configuration formally freezes all parameters, dataset paths, feature sets,
+# model architectures, uncertainty parameters, and cost assumptions.
+# No parameters should be altered based on external evaluation results.
+# ==============================================================================
+
+pipeline:
+  name: "risk_aware_predictive_maintenance_pipeline"
+  version: "1.0.0"
+  description: "End-to-end vibration feature extraction, Health Indicator construction, LSTM RUL prediction, empirical uncertainty, failure risk, and cost-optimal maintenance decision support."
+  random_seed: 42
+
+dataset:
+  name: "PRONOSTIA / FEMTO Bearing Dataset"
+  sampling_rate_hz: 25600
+  measurement_duration_seconds: 0.1
+  measurement_interval_seconds: 10
+  
+  # Data quarantine definition
+  development_data:
+    name: "Learning_set"
+    path: "data/raw/PRONOSTIA/Learning_set"
+    bearings:
+      - "Bearing1_1"
+      - "Bearing1_2"
+      - "Bearing2_1"
+      - "Bearing2_2"
+      - "Bearing3_1"
+      - "Bearing3_2"
+    operating_conditions:
+      Condition_1: ["Bearing1_1", "Bearing1_2"]  # 1800 rpm, 4000 N
+      Condition_2: ["Bearing2_1", "Bearing2_2"]  # 1650 rpm, 4200 N
+      Condition_3: ["Bearing3_1", "Bearing3_2"]  # 1500 rpm, 5000 N
+
+  external_evaluation_data:
+    primary:
+      name: "Full_Test_Set"
+      path: "data/raw/PRONOSTIA/Full_Test_Set"
+      bearings:
+        - "Bearing1_3"
+        - "Bearing1_4"
+        - "Bearing1_5"
+        - "Bearing1_6"
+        - "Bearing1_7"
+        - "Bearing2_3"
+        - "Bearing2_4"
+        - "Bearing2_5"
+        - "Bearing2_6"
+        - "Bearing2_7"
+        - "Bearing3_3"
+    secondary:
+      name: "Test_set"
+      path: "data/raw/PRONOSTIA/Test_set"
+      description: "Truncated run trajectories (secondary evaluation only)"
+
+features:
+  selected_features:
+    - "horizontal_kurtosis"
+    - "horizontal_peak"
+    - "horizontal_peak_to_peak"
+    - "vertical_kurtosis"
+    - "vertical_peak_to_peak"
+    - "horizontal_rms"
+  input_feature_count: 6
+
+health_indicator:
+  selected_hi: "HI-B"
+  description: "Normalized exponential degradation health indicator constructed strictly from training features"
+  formula: "1.0 - clip((exp(gamma * scaled_features) - 1.0) / (exp(gamma) - 1.0), 0.0, 1.0)"
+  gamma: 2.0
+  features_used:
+    - "horizontal_kurtosis"
+    - "horizontal_peak"
+    - "horizontal_peak_to_peak"
+    - "vertical_kurtosis"
+    - "vertical_peak_to_peak"
+    - "horizontal_rms"
+
+rul_model:
+  architecture: "LSTM"
+  input_dimension: 7  # 6 vibration features + 1 HI-B feature
+  sequence_length: 60  # 60 measurements = 10 minutes of operational history
+  hidden_dimension: 64
+  num_layers: 2
+  dropout: 0.2
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 32
+  max_epochs: 100
+  early_stopping_patience: 15
+  validation_protocol: "Nested LOBO (Leave-One-Bearing-Out within training folds)"
+  target_unit: "seconds"
+
+uncertainty:
+  method: "Empirical residual error distribution"
+  residual_formula: "e = y_pred - y_true"
+  source: "Development Learning_set training folds"
+  intervals:
+    - 0.80
+    - 0.90
+    - 0.95
+
+decision_engine:
+  policy_type: "Risk-Aware Expected-Cost Optimization"
+  candidate_horizons_minutes:
+    - 0   # Maintain Now
+    - 10  # Maintain Later (10 min)
+    - 20  # Maintain Later (20 min)
+    - 30  # Maintain Later (30 min)
+    - 45  # Maintain Later (45 min)
+    - 60  # Maintain Later (60 min)
+  continue_horizon_minutes: 60
+  sustain_trigger_count: 3  # Consecutive Maintain_Now recommendations required to confirm work order
+
+cost_model:
+  scenarios:
+    Medium_Consequence:  # Primary baseline illustrative scenario
+      name: "Medium_Consequence_Baseline"
+      C_PM: 1000.0       # Planned maintenance direct parts & labor ($)
+      C_CM: 5000.0       # Corrective emergency repair direct parts & labor ($)
+      C_DT: 1000.0       # Operational downtime loss rate ($/hour)
+      C_PL: 2000.0       # Collateral damage & WIP scrap loss ($)
+      C_INSP: 100.0      # Continuous condition monitoring cost ($)
+      T_PM: 1.0          # Planned maintenance downtime duration (hours)
+      T_CM: 5.0          # Unplanned corrective downtime duration (hours)
+    
+    Low_Consequence:
+      name: "Low_Consequence"
+      C_PM: 500.0
+      C_CM: 1500.0
+      C_DT: 200.0
+      C_PL: 500.0
+      C_INSP: 50.0
+      T_PM: 0.5
+      T_CM: 2.0
+
+    High_Consequence:
+      name: "High_Consequence"
+      C_PM: 2500.0
+      C_CM: 15000.0
+      C_DT: 5000.0
+      C_PL: 10000.0
+      C_INSP: 250.0
+      T_PM: 2.0
+      T_CM: 12.0
+
+sensitivity:
+  ranges:
+    C_PM: [200.0, 500.0, 1000.0, 2000.0, 5000.0]
+    C_CM: [1000.0, 3000.0, 5000.0, 10000.0, 20000.0]
+    C_DT: [100.0, 500.0, 1000.0, 2500.0, 5000.0]
+    C_PL: [0.0, 1000.0, 2000.0, 5000.0, 10000.0]
+
+output_directories:
+  model_artifact: "experiments/results/integration/model_artifact"
+  final_development: "experiments/results/integration/final_development"
+  external_evaluation: "experiments/results/integration/external_evaluation"
+  plots: "experiments/results/integration/external_evaluation/plots"

@@ -1,0 +1,83 @@
+# Default experiment configuration
+# AI-Driven Predictive Maintenance Decision Support for Rolling Bearings
+#
+# This file defines placeholders for the full pipeline. Values are structural
+# defaults only; they are not claims about any dataset or experimental result.
+
+project:
+  name: bearing-maintenance-decision-support
+  version: "0.1.0"
+  description: >
+    AI-driven decision-support framework for bearing degradation risk
+    estimation and maintenance timing under expected operational cost.
+
+pipeline:
+  stages:
+    - vibration_signal
+    - health_failure_prediction
+    - rul_failure_risk
+    - maintenance_timing_evaluation
+    - expected_cost
+    - optimal_maintenance_decision
+
+paths:
+  data_raw: data/raw
+  data_processed: data/processed
+  results: experiments/results
+  figures: experiments/figures
+
+data:
+  # Populate when a real dataset is registered. Do not invent characteristics.
+  dataset_name: null
+  sampling_rate_hz: null
+  channels: null
+
+preprocessing:
+  # Placeholder structure only; not implemented yet.
+  segment_length: null
+  overlap: null
+  normalize: false
+
+features:
+  # Placeholder structure only; not implemented yet.
+  domain: null  # e.g., time | frequency | time_frequency (when implemented)
+  list: []
+
+model:
+  # AI model is an enabling component; not implemented in this initialization.
+  name: null
+  type: null
+  hyperparameters: {}
+
+rul:
+  # Remaining useful life / failure risk estimation; not implemented yet.
+  method: null
+  horizon: null
+
+decision:
+  # Maintenance decision and cost optimization layer (primary research focus).
+  # Not implemented yet; structure only.
+  cost_components:
+    preventive_maintenance: null
+    corrective_maintenance: null
+    downtime: null
+    inspection: null
+  objective: minimize_expected_total_operational_cost
+  decision_horizon: null
+
+training:
+  # Placeholder; training not implemented yet.
+  seed: 42
+  batch_size: null
+  epochs: null
+  learning_rate: null
+
+evaluation:
+  # Placeholder metrics list; no results claimed.
+  prediction_metrics: []
+  decision_metrics: []
+  cost_metrics: []
+
+logging:
+  level: INFO
+  save_config_snapshot: true

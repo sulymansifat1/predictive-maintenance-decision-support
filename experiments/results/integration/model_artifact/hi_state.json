@@ -1,0 +1,54 @@
+{
+  "feature_columns": [
+    "horizontal_kurtosis",
+    "horizontal_peak",
+    "horizontal_peak_to_peak",
+    "vertical_kurtosis",
+    "vertical_peak_to_peak",
+    "horizontal_rms"
+  ],
+  "increasing_features": [
+    "horizontal_kurtosis",
+    "horizontal_peak",
+    "horizontal_peak_to_peak",
+    "vertical_kurtosis",
+    "vertical_peak_to_peak",
+    "horizontal_rms"
+  ],
+  "train_bearings": [
+    "Bearing1_1",
+    "Bearing1_2",
+    "Bearing2_1",
+    "Bearing2_2",
+    "Bearing3_1"
+  ],
+  "scaler_method": "robust",
+  "hi_a_q_low": -9.7832513212447,
+  "hi_a_q_high": 0.41622060194263644,
+  "hi_c_q_low": -9.104903334732033,
+  "hi_c_q_high": 0.420368143202379,
+  "hi_c_weights": [
+    0.17687851160618254,
+    0.18180063433850258,
+    0.182546993767936,
+    0.14169206781126664,
+    0.14565382801546026,
+    0.17142796446065195
+  ],
+  "hi_scaler_center": [
+    0.4350302752182178,
+    2.115,
+    3.994,
+    0.2670469672630351,
+    3.72,
+    0.4518709750858092
+  ],
+  "hi_scaler_scale": [
+    1.3500666453011707,
+    1.7979999999999998,
+    3.2690000000000006,
+    0.6328838679488791,
+    3.1900000000000004,
+    0.3328676005195505
+  ]
+}

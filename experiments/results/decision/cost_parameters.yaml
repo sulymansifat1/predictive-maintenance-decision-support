@@ -1,0 +1,10 @@
+scenario_name: Medium_Consequence
+description: 'Moderate failure consequence: standard production line, standard downtime
+  impact'
+C_PM: 1000.0
+C_CM: 5000.0
+C_DT: 1000.0
+C_PL: 2000.0
+C_INSP: 100.0
+T_PM: 1.0
+T_CM: 5.0

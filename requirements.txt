@@ -1,0 +1,12 @@
+# Python 3.11
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+pyyaml
+torch
+tqdm
+jupyter
+pytest

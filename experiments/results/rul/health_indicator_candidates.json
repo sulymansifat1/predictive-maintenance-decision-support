@@ -1,0 +1,347 @@
+{
+  "selected_features": [
+    {
+      "name": "horizontal_kurtosis",
+      "channel": "horizontal",
+      "expected_degradation_direction": "increasing",
+      "role": "primary",
+      "reason": "STEP 4 rank #1. Meaningful increasing trend on 5/6 bearings; highest median |Spearman| among ranked features; strong late-stage sensitivity. Impulsive content indicator.\n",
+      "step4_evidence": {
+        "rank": 1,
+        "n_bearings_meaningful_trend": 5,
+        "median_abs_spearman": 0.441,
+        "direction": "mostly_increasing"
+      }
+    },
+    {
+      "name": "horizontal_peak",
+      "channel": "horizontal",
+      "expected_degradation_direction": "increasing",
+      "role": "primary",
+      "reason": "STEP 4 rank #4. Absolute peak amplitude; physically interpretable; meaningful trend on 4/6 bearings; consistent increasing direction.\n",
+      "step4_evidence": {
+        "rank": 4,
+        "n_bearings_meaningful_trend": 4,
+        "median_abs_spearman": 0.419,
+        "direction": "mostly_increasing"
+      }
+    },
+    {
+      "name": "horizontal_peak_to_peak",
+      "channel": "horizontal",
+      "expected_degradation_direction": "increasing",
+      "role": "primary",
+      "reason": "STEP 4 rank #5. Peak-to-peak amplitude; closely related to peak but uses full range; 4/6 meaningful trends; robust physical meaning.\n",
+      "step4_evidence": {
+        "rank": 5,
+        "n_bearings_meaningful_trend": 4,
+        "median_abs_spearman": 0.411,
+        "direction": "mostly_increasing"
+      }
+    },
+    {
+      "name": "vertical_kurtosis",
+      "channel": "vertical",
+      "expected_degradation_direction": "increasing",
+      "role": "primary",
+      "reason": "STEP 4 rank #2. Vertical-channel impulsiveness; 4/6 meaningful increasing trends; complements horizontal kurtosis.\n",
+      "step4_evidence": {
+        "rank": 2,
+        "n_bearings_meaningful_trend": 4,
+        "median_abs_spearman": 0.438,
+        "direction": "mostly_increasing"
+      }
+    },
+    {
+      "name": "vertical_peak_to_peak",
+      "channel": "vertical",
+      "expected_degradation_direction": "increasing",
+      "role": "primary",
+      "reason": "STEP 4 rank #6. Vertical amplitude range; 3/6 meaningful trends; provides multi-channel amplitude coverage without full 18-feature dump.\n",
+      "step4_evidence": {
+        "rank": 6,
+        "n_bearings_meaningful_trend": 3,
+        "median_abs_spearman": 0.405,
+        "direction": "mostly_increasing"
+      }
+    },
+    {
+      "name": "horizontal_rms",
+      "channel": "horizontal",
+      "expected_degradation_direction": "increasing",
+      "role": "supporting",
+      "reason": "STEP 4 rank #12. Classical vibration energy measure; weaker and more mixed than peak/kurtosis families but retained as a transparent supporting energy feature (not used alone as the HI).\n",
+      "step4_evidence": {
+        "rank": 12,
+        "n_bearings_meaningful_trend": 4,
+        "median_abs_spearman": 0.372,
+        "direction": "mostly_increasing",
+        "note": "direction_consistency_only_0.67"
+      }
+    }
+  ],
+  "orientation": "healthy\u22481, degraded\u22480",
+  "methods": {
+    "orientation": "healthy\u22481, degraded\u22480",
+    "uses_RUL_as_input": false,
+    "HI_A": {
+      "name": "equal_weight_robust_baseline",
+      "steps": [
+        "RobustScaler fit on training bearings only",
+        "Orient increasing-with-degradation features by negation",
+        "Equal-weight mean aggregation (explicit baseline)",
+        "Affine map to [0,1] using training 5th/95th percentiles of aggregate"
+      ]
+    },
+    "HI_B": {
+      "name": "train_percentile_aggregation",
+      "steps": [
+        "Empirical CDF per feature from training raw values only",
+        "For increasing features: oriented = 1 - train_percentile",
+        "Equal-weight mean of oriented percentiles (already ~[0,1])"
+      ]
+    },
+    "HI_C": {
+      "name": "monotonicity_aware_weighted_robust",
+      "steps": [
+        "RobustScaler fit on training bearings only",
+        "Orient increasing features by negation",
+        "Weights \u221d mean |Spearman(feature, time)| over training bearings only",
+        "Weighted sum + training 5th/95th affine map to [0,1]"
+      ],
+      "notes": "Weights are not learned from RUL; no supervised HI model."
+    }
+  },
+  "candidates": [
+    {
+      "candidate": "candidate_HI_B",
+      "method": {
+        "name": "train_percentile_aggregation",
+        "steps": [
+          "Empirical CDF per feature from training raw values only",
+          "For increasing features: oriented = 1 - train_percentile",
+          "Equal-weight mean of oriented percentiles (already ~[0,1])"
+        ]
+      },
+      "rank": 1,
+      "ranking_score": 0.4341116423551012,
+      "aggregate_metrics": {
+        "hi": "candidate_HI_B",
+        "n_folds": 6,
+        "median_spearman_vs_elapsed_time": -0.5068459674804459,
+        "median_spearman_vs_rul": 0.5068459674804459,
+        "median_monotonicity": -0.0008304527442880025,
+        "median_smoothness": 0.6107450041403368,
+        "median_early_to_late_change": -0.6460748614526929,
+        "trend_direction_consistency": 0.6666666666666666,
+        "inter_bearing_spearman_time_std": 0.33959028711458145,
+        "n_folds_neg_time_corr": 4,
+        "n_folds_pos_rul_corr": 4,
+        "ranking_score": 0.4341116423551012
+      },
+      "per_held_out_bearing": {
+        "Bearing1_1": {
+          "spearman_vs_elapsed_time": -0.8295394225612799,
+          "spearman_vs_rul": 0.8295394225612799,
+          "monotonicity": 0.01284796573875803,
+          "smoothness": 0.7549315972262967
+        },
+        "Bearing1_2": {
+          "spearman_vs_elapsed_time": -0.28152686634289575,
+          "spearman_vs_rul": 0.28152686634289575,
+          "monotonicity": 0.006896551724137931,
+          "smoothness": 0.5106452144944644
+        },
+        "Bearing2_1": {
+          "spearman_vs_elapsed_time": -0.7321650686179959,
+          "spearman_vs_rul": 0.7321650686179959,
+          "monotonicity": -0.015384615384615385,
+          "smoothness": 0.636436097839467
+        },
+        "Bearing2_2": {
+          "spearman_vs_elapsed_time": -0.8703518957007992,
+          "spearman_vs_rul": 0.8703518957007992,
+          "monotonicity": -0.020100502512562814,
+          "smoothness": 0.801602172445778
+        },
+        "Bearing3_1": {
+          "spearman_vs_elapsed_time": -0.04055003766957076,
+          "spearman_vs_rul": 0.04055003766957076,
+          "monotonicity": 0.01556420233463035,
+          "smoothness": 0.5530338155258431
+        },
+        "Bearing3_2": {
+          "spearman_vs_elapsed_time": -0.13173625778684014,
+          "spearman_vs_rul": 0.13173625778684014,
+          "monotonicity": -0.008557457212713936,
+          "smoothness": 0.5850539104412068
+        }
+      },
+      "strengths": [
+        "median anti-correlation with elapsed time",
+        "median positive correlation with RUL",
+        "relatively smooth trajectories",
+        "directionally consistent across folds"
+      ],
+      "weaknesses": [],
+      "recommendation_status": "recommended",
+      "interpretable": true,
+      "uses_RUL_as_input": false
+    },
+    {
+      "candidate": "candidate_HI_A",
+      "method": {
+        "name": "equal_weight_robust_baseline",
+        "steps": [
+          "RobustScaler fit on training bearings only",
+          "Orient increasing-with-degradation features by negation",
+          "Equal-weight mean aggregation (explicit baseline)",
+          "Affine map to [0,1] using training 5th/95th percentiles of aggregate"
+        ]
+      },
+      "rank": 2,
+      "ranking_score": 0.3810494295734803,
+      "aggregate_metrics": {
+        "hi": "candidate_HI_A",
+        "n_folds": 6,
+        "median_spearman_vs_elapsed_time": -0.4193863019215919,
+        "median_spearman_vs_rul": 0.4193863019215919,
+        "median_monotonicity": 0.004678727386150967,
+        "median_smoothness": 0.7052009083751751,
+        "median_early_to_late_change": -0.34086324315592226,
+        "trend_direction_consistency": 0.6666666666666666,
+        "inter_bearing_spearman_time_std": 0.2841506705954233,
+        "n_folds_neg_time_corr": 4,
+        "n_folds_pos_rul_corr": 4,
+        "ranking_score": 0.3810494295734803
+      },
+      "per_held_out_bearing": {
+        "Bearing1_1": {
+          "spearman_vs_elapsed_time": -0.8381710777899686,
+          "spearman_vs_rul": 0.8381710777899686,
+          "monotonicity": 0.014711429649188985,
+          "smoothness": 0.7869608431982453
+        },
+        "Bearing1_2": {
+          "spearman_vs_elapsed_time": -0.212489054206804,
+          "spearman_vs_rul": 0.212489054206804,
+          "monotonicity": 0.046235138705416116,
+          "smoothness": 0.5232403765660179
+        },
+        "Bearing2_1": {
+          "spearman_vs_elapsed_time": -0.6262835496363798,
+          "spearman_vs_rul": 0.6262835496363798,
+          "monotonicity": -0.0033444816053511705,
+          "smoothness": 0.6895564175498217
+        },
+        "Bearing2_2": {
+          "spearman_vs_elapsed_time": -0.7757574128925855,
+          "spearman_vs_rul": 0.7757574128925855,
+          "monotonicity": -0.07078507078507079,
+          "smoothness": 0.845145686039258
+        },
+        "Bearing3_1": {
+          "spearman_vs_elapsed_time": -0.17722322598573603,
+          "spearman_vs_rul": 0.17722322598573603,
+          "monotonicity": 0.0,
+          "smoothness": 0.6758077599101907
+        },
+        "Bearing3_2": {
+          "spearman_vs_elapsed_time": -0.1890060503656062,
+          "spearman_vs_rul": 0.1890060503656062,
+          "monotonicity": 0.009357454772301934,
+          "smoothness": 0.7208453992005286
+        }
+      },
+      "strengths": [
+        "median anti-correlation with elapsed time",
+        "median positive correlation with RUL",
+        "relatively smooth trajectories",
+        "directionally consistent across folds"
+      ],
+      "weaknesses": [],
+      "recommendation_status": "secondary",
+      "interpretable": true,
+      "uses_RUL_as_input": false
+    },
+    {
+      "candidate": "candidate_HI_C",
+      "method": {
+        "name": "monotonicity_aware_weighted_robust",
+        "steps": [
+          "RobustScaler fit on training bearings only",
+          "Orient increasing features by negation",
+          "Weights \u221d mean |Spearman(feature, time)| over training bearings only",
+          "Weighted sum + training 5th/95th affine map to [0,1]"
+        ],
+        "notes": "Weights are not learned from RUL; no supervised HI model."
+      },
+      "rank": 3,
+      "ranking_score": 0.38077815014425154,
+      "aggregate_metrics": {
+        "hi": "candidate_HI_C",
+        "n_folds": 6,
+        "median_spearman_vs_elapsed_time": -0.4172216235404474,
+        "median_spearman_vs_rul": 0.4172216235404474,
+        "median_monotonicity": 0.0032015644506866417,
+        "median_smoothness": 0.7032278348389436,
+        "median_early_to_late_change": -0.3514589036103559,
+        "trend_direction_consistency": 0.6666666666666666,
+        "inter_bearing_spearman_time_std": 0.28536625404987087,
+        "n_folds_neg_time_corr": 4,
+        "n_folds_pos_rul_corr": 4,
+        "ranking_score": 0.38077815014425154
+      },
+      "per_held_out_bearing": {
+        "Bearing1_1": {
+          "spearman_vs_elapsed_time": -0.8406728993180003,
+          "spearman_vs_rul": 0.8406728993180003,
+          "monotonicity": 0.010246679316888045,
+          "smoothness": 0.7841726278374751
+        },
+        "Bearing1_2": {
+          "spearman_vs_elapsed_time": -0.22117896237400367,
+          "spearman_vs_rul": 0.22117896237400367,
+          "monotonicity": 0.0395778364116095,
+          "smoothness": 0.5235972211831821
+        },
+        "Bearing2_1": {
+          "spearman_vs_elapsed_time": -0.6132642847068911,
+          "spearman_vs_rul": 0.6132642847068911,
+          "monotonicity": -0.018909899888765295,
+          "smoothness": 0.6872858342617066
+        },
+        "Bearing2_2": {
+          "spearman_vs_elapsed_time": -0.7838587535428918,
+          "spearman_vs_rul": 0.7838587535428918,
+          "monotonicity": -0.04884318766066838,
+          "smoothness": 0.846462933983447
+        },
+        "Bearing3_1": {
+          "spearman_vs_elapsed_time": -0.16057151261079974,
+          "spearman_vs_rul": 0.16057151261079974,
+          "monotonicity": 0.00390625,
+          "smoothness": 0.6546105507191392
+        },
+        "Bearing3_2": {
+          "spearman_vs_elapsed_time": -0.19702181729364496,
+          "spearman_vs_rul": 0.19702181729364496,
+          "monotonicity": 0.0024968789013732834,
+          "smoothness": 0.7191698354161804
+        }
+      },
+      "strengths": [
+        "median anti-correlation with elapsed time",
+        "median positive correlation with RUL",
+        "relatively smooth trajectories",
+        "directionally consistent across folds"
+      ],
+      "weaknesses": [],
+      "recommendation_status": "baseline_or_weaker",
+      "interpretable": true,
+      "uses_RUL_as_input": false
+    }
+  ],
+  "selection_note": "Ranking uses cross-bearing LOBO evaluation; not single-bearing cherry-picking. RUL is evaluation-only and not an HI input.",
+  "best_hi": "candidate_HI_B"
+}

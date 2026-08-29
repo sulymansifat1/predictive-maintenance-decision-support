@@ -1,0 +1,44 @@
+{
+  "project": "AI-Driven Predictive Maintenance Decision Support for Rolling Bearings",
+  "phase": "STEP 8 \u2014 Final Research Integration & Evaluation",
+  "timestamp_utc": "2026-08-28T15:33:37.785974+00:00",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch_version": "2.13.0+cpu",
+  "numpy_version": "2.4.6",
+  "pandas_version": "3.0.5",
+  "random_seed": 42,
+  "frozen_configuration_path": "experiments/configs/final_pipeline.yaml",
+  "model_artifact_path": "experiments/results/integration/model_artifact",
+  "development_bearings": [
+    "Bearing1_1",
+    "Bearing1_2",
+    "Bearing2_1",
+    "Bearing2_2",
+    "Bearing3_1",
+    "Bearing3_2"
+  ],
+  "external_bearings": [
+    "Bearing1_3",
+    "Bearing1_4",
+    "Bearing1_5",
+    "Bearing1_6",
+    "Bearing1_7",
+    "Bearing2_3",
+    "Bearing2_4",
+    "Bearing2_5",
+    "Bearing2_6",
+    "Bearing2_7",
+    "Bearing3_3"
+  ],
+  "selected_features": [
+    "horizontal_kurtosis",
+    "horizontal_peak",
+    "horizontal_peak_to_peak",
+    "vertical_kurtosis",
+    "vertical_peak_to_peak",
+    "horizontal_rms"
+  ],
+  "health_indicator": "HI-B",
+  "sequence_window": 60
+}

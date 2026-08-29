@@ -1,0 +1,27 @@
+{
+  "feature_columns": [
+    "horizontal_kurtosis",
+    "horizontal_peak",
+    "horizontal_peak_to_peak",
+    "vertical_kurtosis",
+    "vertical_peak_to_peak",
+    "horizontal_rms"
+  ],
+  "method": "robust",
+  "center": [
+    0.4350302752182178,
+    2.115,
+    3.994,
+    0.2670469672630351,
+    3.72,
+    0.4518709750858092
+  ],
+  "scale": [
+    1.3500666453011707,
+    1.7979999999999998,
+    3.2690000000000006,
+    0.6328838679488791,
+    3.1900000000000004,
+    0.3328676005195505
+  ]
+}

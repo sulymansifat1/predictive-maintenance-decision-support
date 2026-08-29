@@ -1,0 +1,2 @@
+scenario,cost_type,total_cost_run_to_failure,total_cost_ai_policy,absolute_cost_savings,relative_cost_reduction_percent,calculation_formula,is_like_for_like,all_bearings_prevented_failure,unnecessary_early_count
+Medium_Consequence_Baseline,Realized / Simulated Historical Replay,72600.0,12600.0,60000.0,82.64462809917356,((72600 - 12600) / 72600) * 100,True,True,5

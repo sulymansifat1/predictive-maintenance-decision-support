@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PredictiveMaintenanceDashboardPayload",
+  "description": "Frontend-ready data contract for the interactive AI-Driven Predictive Maintenance Decision Support Dashboard (STEP 9)",
+  "version": "1.0.0",
+  "example": {
+    "bearing_id": "Bearing1_3",
+    "timestamp_seconds": 1200.0,
+    "measurement_index": 120,
+    "health_score": 0.8842,
+    "predicted_rul_seconds": 4500.0,
+    "predicted_rul_minutes": 75.0,
+    "predicted_rul_hours": 1.25,
+    "rul_unit": "seconds",
+    "uncertainty_intervals": {
+      "p80": {
+        "lower_seconds": 3600.0,
+        "upper_seconds": 5400.0
+      },
+      "p90": {
+        "lower_seconds": 3200.0,
+        "upper_seconds": 5800.0
+      },
+      "p95": {
+        "lower_seconds": 2800.0,
+        "upper_seconds": 6200.0
+      }
+    },
+    "failure_risk_60m": 0.042,
+    "maintenance_options": [
+      {
+        "action": "Maintain_Now",
+        "horizon_minutes": 0,
+        "horizon_seconds": 0,
+        "failure_risk": 0.0,
+        "expected_cost": 2100.0,
+        "is_recommended": false
+      },
+      {
+        "action": "Maintain_Later_10m",
+        "horizon_minutes": 10,
+        "horizon_seconds": 600,
+        "failure_risk": 0.012,
+        "expected_cost": 2220.0,
+        "is_recommended": false
+      },
+      {
+        "action": "Maintain_Later_20m",
+        "horizon_minutes": 20,
+        "horizon_seconds": 1200,
+        "failure_risk": 0.021,
+        "expected_cost": 2310.0,
+        "is_recommended": false
+      },
+      {
+        "action": "Maintain_Later_30m",
+        "horizon_minutes": 30,
+        "horizon_seconds": 1800,
+        "failure_risk": 0.028,
+        "expected_cost": 2380.0,
+        "is_recommended": false
+      },
+      {
+        "action": "Maintain_Later_45m",
+        "horizon_minutes": 45,
+        "horizon_seconds": 2700,
+        "failure_risk": 0.035,
+        "expected_cost": 2450.0,
+        "is_recommended": false
+      },
+      {
+        "action": "Continue_Operation",
+        "horizon_minutes": 60,
+        "horizon_seconds": 3600,
+        "failure_risk": 0.042,
+        "expected_cost": 604.0,
+        "is_recommended": true
+      }
+    ],
+    "expected_costs": {
+      "Maintain_Now": 2100.0,
+      "Maintain_Later_10m": 2220.0,
+      "Maintain_Later_20m": 2310.0,
+      "Maintain_Later_30m": 2380.0,
+      "Maintain_Later_45m": 2450.0,
+      "Continue_Operation": 604.0
+    },
+    "recommended_action": "Continue_Operation",
+    "recommended_time_seconds": null,
+    "sensitivity_summary": {
+      "scenario": "Medium_Consequence_Baseline",
+      "breakeven_critical_failure_probability_percent": 16.67,
+      "cost_differential_vs_run_to_failure": 11496.0,
+      "current_risk_status": "LOW_RISK_CONTINUE"
+    },
+    "model_metadata": {
+      "model_type": "LSTM",
+      "feature_count": 6,
+      "health_indicator": "HI-B",
+      "sequence_window": 60,
+      "version": "1.0.0-frozen"
+    }
+  }
+}

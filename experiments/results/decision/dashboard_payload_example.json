@@ -1,0 +1,123 @@
+{
+  "contract_version": "1.0",
+  "model_timestamp": "2026-08-28T20:45:00Z",
+  "bearing_id": "Bearing1_2",
+  "operating_condition": "Condition 1 (1800 rpm, 4000 N)",
+  "measurement_index": 750,
+  "elapsed_seconds": 7490.0,
+  "elapsed_hours": 2.0805555555555557,
+  "health_score": 0.32,
+  "predicted_rul_seconds": 197.27584838867188,
+  "predicted_rul_minutes": 3.2879308064778647,
+  "rul_uncertainty_90pct": {
+    "lower_bound_seconds": 680.8912689208989,
+    "upper_bound_seconds": 24359.873628997804,
+    "unit": "seconds",
+    "interpretation": "Empirical uncertainty interval from LOBO training residuals"
+  },
+  "recommended_action": "Maintain_Now",
+  "recommended_maintenance_time_seconds": 0.0,
+  "expected_cost_at_recommendation": 2100.0,
+  "cost_currency": "USD (Illustrative Scenario Assumptions)",
+  "active_cost_scenario": "Medium_Consequence",
+  "alternative_actions": [
+    {
+      "action": "Maintain_Now",
+      "maintenance_time_minutes": 0.0,
+      "failure_probability": 0.000785175879396985,
+      "expected_cost": 2100.0,
+      "cost_breakdown": {
+        "PM_cost": 1000.0,
+        "CM_cost": 0.0,
+        "downtime_cost": 1000.0,
+        "production_loss": 0.0,
+        "inspection_cost": 100.0
+      },
+      "is_optimal": true
+    },
+    {
+      "action": "Maintain_Later",
+      "maintenance_time_minutes": 10.0,
+      "failure_probability": 0.043184673366834174,
+      "expected_cost": 2531.8467336683416,
+      "cost_breakdown": {
+        "PM_cost": 956.8153266331658,
+        "CM_cost": 215.92336683417088,
+        "downtime_cost": 1172.7386934673366,
+        "production_loss": 86.36934673366835,
+        "inspection_cost": 100.0
+      },
+      "is_optimal": false
+    },
+    {
+      "action": "Maintain_Later",
+      "maintenance_time_minutes": 20.0,
+      "failure_probability": 0.09076633165829145,
+      "expected_cost": 3007.6633165829144,
+      "cost_breakdown": {
+        "PM_cost": 909.2336683417086,
+        "CM_cost": 453.8316582914573,
+        "downtime_cost": 1363.0653266331658,
+        "production_loss": 181.5326633165829,
+        "inspection_cost": 100.0
+      },
+      "is_optimal": false
+    },
+    {
+      "action": "Maintain_Later",
+      "maintenance_time_minutes": 30.0,
+      "failure_probability": 0.13803391959798994,
+      "expected_cost": 3480.339195979899,
+      "cost_breakdown": {
+        "PM_cost": 861.9660804020101,
+        "CM_cost": 690.1695979899497,
+        "downtime_cost": 1552.13567839196,
+        "production_loss": 276.0678391959799,
+        "inspection_cost": 100.0
+      },
+      "is_optimal": false
+    },
+    {
+      "action": "Maintain_Later",
+      "maintenance_time_minutes": 45.0,
+      "failure_probability": 0.2086997487437186,
+      "expected_cost": 4186.997487437186,
+      "cost_breakdown": {
+        "PM_cost": 791.3002512562814,
+        "CM_cost": 1043.498743718593,
+        "downtime_cost": 1834.7989949748744,
+        "production_loss": 417.3994974874372,
+        "inspection_cost": 100.0
+      },
+      "is_optimal": false
+    },
+    {
+      "action": "Maintain_Later",
+      "maintenance_time_minutes": 60.0,
+      "failure_probability": 0.2793655778894472,
+      "expected_cost": 4893.655778894472,
+      "cost_breakdown": {
+        "PM_cost": 720.6344221105527,
+        "CM_cost": 1396.827889447236,
+        "downtime_cost": 2117.462311557789,
+        "production_loss": 558.7311557788944,
+        "inspection_cost": 100.0
+      },
+      "is_optimal": false
+    },
+    {
+      "action": "Continue_Operation",
+      "maintenance_time_minutes": 60.0,
+      "failure_probability": 0.2793655778894472,
+      "expected_cost": 3452.386934673367,
+      "cost_breakdown": {
+        "PM_cost": 0.0,
+        "CM_cost": 1396.827889447236,
+        "downtime_cost": 1396.827889447236,
+        "production_loss": 558.7311557788944,
+        "inspection_cost": 100.0
+      },
+      "is_optimal": false
+    }
+  ]
+}

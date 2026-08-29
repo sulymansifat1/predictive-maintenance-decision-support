@@ -1,0 +1,240 @@
+{
+  "step": 5,
+  "title": "Health indicator construction and RUL target definition",
+  "bearing_ids": [
+    "Bearing1_1",
+    "Bearing1_2",
+    "Bearing2_1",
+    "Bearing2_2",
+    "Bearing3_1",
+    "Bearing3_2"
+  ],
+  "measurements_per_bearing": {
+    "Bearing1_1": 2803,
+    "Bearing1_2": 871,
+    "Bearing2_1": 911,
+    "Bearing2_2": 797,
+    "Bearing3_1": 515,
+    "Bearing3_2": 1637
+  },
+  "total_rows": 7534,
+  "rul_range_per_bearing": {
+    "Bearing1_1": {
+      "n_measurements": 2803,
+      "RUL_seconds_min": 0.0,
+      "RUL_seconds_max": 28020.0,
+      "RUL_hours_min": 0.0,
+      "RUL_hours_max": 7.783333333333333,
+      "operating_duration_seconds": 28020.0,
+      "operating_duration_hours": 7.783333333333333
+    },
+    "Bearing1_2": {
+      "n_measurements": 871,
+      "RUL_seconds_min": 0.0,
+      "RUL_seconds_max": 8700.0,
+      "RUL_hours_min": 0.0,
+      "RUL_hours_max": 2.4166666666666665,
+      "operating_duration_seconds": 8700.0,
+      "operating_duration_hours": 2.4166666666666665
+    },
+    "Bearing2_1": {
+      "n_measurements": 911,
+      "RUL_seconds_min": 0.0,
+      "RUL_seconds_max": 9100.0,
+      "RUL_hours_min": 0.0,
+      "RUL_hours_max": 2.5277777777777777,
+      "operating_duration_seconds": 9100.0,
+      "operating_duration_hours": 2.5277777777777777
+    },
+    "Bearing2_2": {
+      "n_measurements": 797,
+      "RUL_seconds_min": 0.0,
+      "RUL_seconds_max": 7960.0,
+      "RUL_hours_min": 0.0,
+      "RUL_hours_max": 2.2111111111111112,
+      "operating_duration_seconds": 7960.0,
+      "operating_duration_hours": 2.2111111111111112
+    },
+    "Bearing3_1": {
+      "n_measurements": 515,
+      "RUL_seconds_min": 0.0,
+      "RUL_seconds_max": 5140.0,
+      "RUL_hours_min": 0.0,
+      "RUL_hours_max": 1.4277777777777778,
+      "operating_duration_seconds": 5140.0,
+      "operating_duration_hours": 1.4277777777777778
+    },
+    "Bearing3_2": {
+      "n_measurements": 1637,
+      "RUL_seconds_min": 0.0,
+      "RUL_seconds_max": 16360.0,
+      "RUL_hours_min": 0.0,
+      "RUL_hours_max": 4.544444444444444,
+      "operating_duration_seconds": 16360.0,
+      "operating_duration_hours": 4.544444444444444
+    }
+  },
+  "selected_features": [
+    "horizontal_kurtosis",
+    "horizontal_peak",
+    "horizontal_peak_to_peak",
+    "vertical_kurtosis",
+    "vertical_peak_to_peak",
+    "horizontal_rms"
+  ],
+  "hi_candidates": [
+    "candidate_HI_A",
+    "candidate_HI_B",
+    "candidate_HI_C"
+  ],
+  "best_hi_by_lobo": "candidate_HI_B",
+  "missing_values": 0,
+  "invalid_inf_values": 0,
+  "target_definition": {
+    "RUL_measurements": "N - t",
+    "RUL_seconds": "(N - t) * 10",
+    "endpoint": "last measurement of complete Learning trajectory",
+    "measurement_interval_s": 10.0,
+    "N_not_used_as_input_feature": true
+  },
+  "scaling_strategy": {
+    "default": "RobustScaler",
+    "fit_scope": "training bearings only within each LOBO fold",
+    "no_global_permanent_scaled_training_matrix": true
+  },
+  "split_strategy": {
+    "type": "leave_one_bearing_out",
+    "unit": "bearing_id",
+    "n_folds": 6,
+    "deterministic": true
+  },
+  "leakage_checks": {
+    "scaler_ok": true,
+    "scaler_error": null,
+    "hi_weights_ok": true,
+    "held_out_excluded_from_hi_fit": true,
+    "lobo_folds": 6,
+    "no_train_holdout_overlap": true
+  },
+  "lobo_ranking": [
+    {
+      "rank": 1,
+      "hi": "candidate_HI_B",
+      "n_folds": 6,
+      "median_spearman_vs_elapsed_time": -0.5068459674804459,
+      "median_spearman_vs_rul": 0.5068459674804459,
+      "median_monotonicity": -0.0008304527442880025,
+      "median_smoothness": 0.6107450041403368,
+      "median_early_to_late_change": -0.6460748614526929,
+      "trend_direction_consistency": 0.6666666666666666,
+      "inter_bearing_spearman_time_std": 0.33959028711458145,
+      "n_folds_neg_time_corr": 4,
+      "n_folds_pos_rul_corr": 4,
+      "ranking_score": 0.4341116423551012
+    },
+    {
+      "rank": 2,
+      "hi": "candidate_HI_A",
+      "n_folds": 6,
+      "median_spearman_vs_elapsed_time": -0.4193863019215919,
+      "median_spearman_vs_rul": 0.4193863019215919,
+      "median_monotonicity": 0.004678727386150967,
+      "median_smoothness": 0.7052009083751751,
+      "median_early_to_late_change": -0.34086324315592226,
+      "trend_direction_consistency": 0.6666666666666666,
+      "inter_bearing_spearman_time_std": 0.2841506705954233,
+      "n_folds_neg_time_corr": 4,
+      "n_folds_pos_rul_corr": 4,
+      "ranking_score": 0.3810494295734803
+    },
+    {
+      "rank": 3,
+      "hi": "candidate_HI_C",
+      "n_folds": 6,
+      "median_spearman_vs_elapsed_time": -0.4172216235404474,
+      "median_spearman_vs_rul": 0.4172216235404474,
+      "median_monotonicity": 0.0032015644506866417,
+      "median_smoothness": 0.7032278348389436,
+      "median_early_to_late_change": -0.3514589036103559,
+      "trend_direction_consistency": 0.6666666666666666,
+      "inter_bearing_spearman_time_std": 0.28536625404987087,
+      "n_folds_neg_time_corr": 4,
+      "n_folds_pos_rul_corr": 4,
+      "ranking_score": 0.38077815014425154
+    }
+  ],
+  "fold_meta": {
+    "folds": [
+      {
+        "fold_id": 1,
+        "train_bearings": [
+          "Bearing1_2",
+          "Bearing2_1",
+          "Bearing2_2",
+          "Bearing3_1",
+          "Bearing3_2"
+        ],
+        "held_out_bearing": "Bearing1_1"
+      },
+      {
+        "fold_id": 2,
+        "train_bearings": [
+          "Bearing1_1",
+          "Bearing2_1",
+          "Bearing2_2",
+          "Bearing3_1",
+          "Bearing3_2"
+        ],
+        "held_out_bearing": "Bearing1_2"
+      },
+      {
+        "fold_id": 3,
+        "train_bearings": [
+          "Bearing1_1",
+          "Bearing1_2",
+          "Bearing2_2",
+          "Bearing3_1",
+          "Bearing3_2"
+        ],
+        "held_out_bearing": "Bearing2_1"
+      },
+      {
+        "fold_id": 4,
+        "train_bearings": [
+          "Bearing1_1",
+          "Bearing1_2",
+          "Bearing2_1",
+          "Bearing3_1",
+          "Bearing3_2"
+        ],
+        "held_out_bearing": "Bearing2_2"
+      },
+      {
+        "fold_id": 5,
+        "train_bearings": [
+          "Bearing1_1",
+          "Bearing1_2",
+          "Bearing2_1",
+          "Bearing2_2",
+          "Bearing3_2"
+        ],
+        "held_out_bearing": "Bearing3_1"
+      },
+      {
+        "fold_id": 6,
+        "train_bearings": [
+          "Bearing1_1",
+          "Bearing1_2",
+          "Bearing2_1",
+          "Bearing2_2",
+          "Bearing3_1"
+        ],
+        "held_out_bearing": "Bearing3_2"
+      }
+    ],
+    "heldout_hi_rows": 7534
+  },
+  "model_training_performed": false,
+  "ready_for_step6_with_caveats": true,
+  "next_step": "STEP 6: RUL prediction modeling with LOBO + training-only transforms; do not use Test_set until evaluation protocol is defined."
+}

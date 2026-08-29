@@ -1,0 +1,35 @@
+{
+  "selected_features": [
+    "horizontal_kurtosis",
+    "horizontal_peak",
+    "horizontal_peak_to_peak",
+    "vertical_kurtosis",
+    "vertical_peak_to_peak",
+    "horizontal_rms"
+  ],
+  "sequence_window": 60,
+  "random_seed": 42,
+  "model_config": {
+    "name": "lstm",
+    "window": 60,
+    "hidden_size": 64,
+    "num_layers": 2,
+    "lr": 0.001,
+    "batch_size": 32,
+    "max_epochs": 100,
+    "patience": 15,
+    "seed": 42,
+    "device": "cpu"
+  },
+  "cost_parameters": {
+    "scenario_name": "Medium_Consequence",
+    "description": "Moderate failure consequence: standard production line, standard downtime impact",
+    "C_PM": 1000.0,
+    "C_CM": 5000.0,
+    "C_DT": 1000.0,
+    "C_PL": 2000.0,
+    "C_INSP": 100.0,
+    "T_PM": 1.0,
+    "T_CM": 5.0
+  }
+}

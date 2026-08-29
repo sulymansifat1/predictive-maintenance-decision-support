@@ -1,0 +1,16 @@
+scenario,policy,total_realized_cost_11_bearings,mean_realized_cost_per_bearing,failures_incurred_count,absolute_savings_vs_rtf,cost_reduction_percent
+Low_Consequence,AI_Decision_Engine_Risk_Aware,8250.0,750.0,0,18700.0,69.38775510204081
+Low_Consequence,Fixed_Time_2.0h,13350.0,1213.6363636363637,3,13600.0,50.46382189239333
+Low_Consequence,Fixed_RUL_Threshold_30m,9950.0,904.5454545454545,1,17000.0,63.07977736549165
+Low_Consequence,Always_Maintain_Early_60m,8250.0,750.0,0,18700.0,69.38775510204081
+Low_Consequence,Run_to_Failure,26950.0,2450.0,11,0.0,0.0
+Medium_Consequence,AI_Decision_Engine_Risk_Aware,23100.0,2100.0,0,110000.0,82.64462809917356
+Medium_Consequence,Fixed_Time_2.0h,53100.0,4827.272727272727,3,80000.0,60.105184072126214
+Medium_Consequence,Fixed_RUL_Threshold_30m,33100.0,3009.090909090909,1,100000.0,75.13148009015778
+Medium_Consequence,Always_Maintain_Early_60m,23100.0,2100.0,0,110000.0,82.64462809917356
+Medium_Consequence,Run_to_Failure,133100.0,12100.0,11,0.0,0.0
+High_Consequence,AI_Decision_Engine_Risk_Aware,73700.0,6700.0,0,445500.0,85.80508474576271
+High_Consequence,Fixed_Time_2.0h,195200.0,17745.454545454544,3,324000.0,62.40369799691834
+High_Consequence,Fixed_RUL_Threshold_30m,114200.0,10381.818181818182,1,405000.0,78.00462249614793
+High_Consequence,Always_Maintain_Early_60m,73700.0,6700.0,0,445500.0,85.80508474576271
+High_Consequence,Run_to_Failure,519200.0,47200.0,11,0.0,0.0

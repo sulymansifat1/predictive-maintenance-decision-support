@@ -1,0 +1,395 @@
+{
+  "definition_notes": {
+    "kurtosis": "Fisher excess kurtosis (Gaussian\u22480)",
+    "rms": "sqrt(mean(x^2))",
+    "crest_factor": "abs_peak / RMS",
+    "early_late_frac": 0.1,
+    "no_model_trained": true,
+    "no_feature_fusion": true
+  },
+  "candidates": [
+    {
+      "candidate_feature": "kurtosis",
+      "channel": "horizontal",
+      "feature_col": "horizontal_kurtosis",
+      "rank": 1,
+      "strengths": [
+        "meaningful trend on 5/6 bearings",
+        "direction consistent (mostly_increasing)",
+        "late-stage sensitivity observed",
+        "sensitive to impulsive content / peakedness"
+      ],
+      "weaknesses": [
+        "high noise (median CV=2.595)",
+        "can be bursty and non-monotonic under intermittent impacts"
+      ],
+      "cross_bearing_evidence": {
+        "median_spearman": 0.44120607327835193,
+        "median_abs_spearman": 0.44120607327835193,
+        "median_monotonicity": -0.0021374009832306295,
+        "direction_consistency": 1.0,
+        "bearings_meaningful": 5,
+        "ranking_score": 0.5122376020552091,
+        "per_bearing_spearman": {
+          "Bearing1_1": 0.8446804084081933,
+          "Bearing1_2": 0.38414014298110105,
+          "Bearing2_1": 0.49827200357560286,
+          "Bearing2_2": 0.6198214257863028,
+          "Bearing3_1": 0.22375447286323868,
+          "Bearing3_2": 0.37196233584910465
+        }
+      },
+      "recommendation_status": "recommended_candidate"
+    },
+    {
+      "candidate_feature": "kurtosis",
+      "channel": "vertical",
+      "feature_col": "vertical_kurtosis",
+      "rank": 2,
+      "strengths": [
+        "meaningful trend on 4/6 bearings",
+        "direction consistent (mostly_increasing)",
+        "late-stage sensitivity observed",
+        "sensitive to impulsive content / peakedness"
+      ],
+      "weaknesses": [
+        "high noise (median CV=4.602)",
+        "can be bursty and non-monotonic under intermittent impacts"
+      ],
+      "cross_bearing_evidence": {
+        "median_spearman": 0.4383770028469577,
+        "median_abs_spearman": 0.4383770028469577,
+        "median_monotonicity": 0.007809692584114795,
+        "direction_consistency": 1.0,
+        "bearings_meaningful": 4,
+        "ranking_score": 0.47563676098420915,
+        "per_bearing_spearman": {
+          "Bearing1_1": 0.5311498052699859,
+          "Bearing1_2": 0.07138756246751542,
+          "Bearing2_1": 0.4802273986917813,
+          "Bearing2_2": 0.5799939831799255,
+          "Bearing3_1": 0.396526607002134,
+          "Bearing3_2": 0.11331862448610988
+        }
+      },
+      "recommendation_status": "recommended_candidate"
+    },
+    {
+      "candidate_feature": "peak",
+      "channel": "horizontal",
+      "feature_col": "horizontal_peak",
+      "rank": 4,
+      "strengths": [
+        "meaningful trend on 4/6 bearings",
+        "direction consistent (mostly_increasing)",
+        "late-stage sensitivity observed",
+        "physically interpretable vibration energy/amplitude measure"
+      ],
+      "weaknesses": [
+        "high noise (median CV=0.781)"
+      ],
+      "cross_bearing_evidence": {
+        "median_spearman": 0.41933745369372943,
+        "median_abs_spearman": 0.41933745369372943,
+        "median_monotonicity": 0.00860631156901892,
+        "direction_consistency": 0.8333333333333334,
+        "bearings_meaningful": 4,
+        "ranking_score": 0.3694667261348084,
+        "per_bearing_spearman": {
+          "Bearing1_1": 0.8632563025208391,
+          "Bearing1_2": 0.30938816302776406,
+          "Bearing2_1": 0.5292867443596948,
+          "Bearing2_2": 0.8006636166631049,
+          "Bearing3_1": -0.13960942592495867,
+          "Bearing3_2": 0.11361192124907349
+        }
+      },
+      "recommendation_status": "recommended_candidate"
+    },
+    {
+      "candidate_feature": "peak_to_peak",
+      "channel": "horizontal",
+      "feature_col": "horizontal_peak_to_peak",
+      "rank": 5,
+      "strengths": [
+        "meaningful trend on 4/6 bearings",
+        "direction consistent (mostly_increasing)",
+        "late-stage sensitivity observed",
+        "physically interpretable vibration energy/amplitude measure"
+      ],
+      "weaknesses": [],
+      "cross_bearing_evidence": {
+        "median_spearman": 0.41116228825021917,
+        "median_abs_spearman": 0.41116228825021917,
+        "median_monotonicity": 0.027991765727816847,
+        "direction_consistency": 0.8333333333333334,
+        "bearings_meaningful": 4,
+        "ranking_score": 0.3693684674180124,
+        "per_bearing_spearman": {
+          "Bearing1_1": 0.8628674712282813,
+          "Bearing1_2": 0.3012105837010593,
+          "Bearing2_1": 0.521113992799379,
+          "Bearing2_2": 0.8047430050926092,
+          "Bearing3_1": -0.16311643387482072,
+          "Bearing3_2": 0.10959115555693202
+        }
+      },
+      "recommendation_status": "recommended_candidate"
+    },
+    {
+      "candidate_feature": "peak_to_peak",
+      "channel": "vertical",
+      "feature_col": "vertical_peak_to_peak",
+      "rank": 6,
+      "strengths": [
+        "direction consistent (mostly_increasing)",
+        "late-stage sensitivity observed",
+        "physically interpretable vibration energy/amplitude measure"
+      ],
+      "weaknesses": [
+        "meaningful trend on only 3/6 bearings",
+        "high noise (median CV=0.883)"
+      ],
+      "cross_bearing_evidence": {
+        "median_spearman": 0.40536308640419594,
+        "median_abs_spearman": 0.40536308640419594,
+        "median_monotonicity": 0.014450504130298292,
+        "direction_consistency": 0.8333333333333334,
+        "bearings_meaningful": 3,
+        "ranking_score": 0.36004438615853357,
+        "per_bearing_spearman": {
+          "Bearing1_1": 0.5383262867978483,
+          "Bearing1_2": -0.0476566677160272,
+          "Bearing2_1": 0.6846944878226127,
+          "Bearing2_2": 0.573786373339833,
+          "Bearing3_1": 0.2723998860105435,
+          "Bearing3_2": 0.09666447748573061
+        }
+      },
+      "recommendation_status": "recommended_candidate"
+    },
+    {
+      "candidate_feature": "peak",
+      "channel": "vertical",
+      "feature_col": "vertical_peak",
+      "rank": 8,
+      "strengths": [
+        "direction consistent (mostly_increasing)",
+        "late-stage sensitivity observed",
+        "physically interpretable vibration energy/amplitude measure"
+      ],
+      "weaknesses": [
+        "meaningful trend on only 3/6 bearings",
+        "high noise (median CV=0.913)"
+      ],
+      "cross_bearing_evidence": {
+        "median_spearman": 0.39449647017253975,
+        "median_abs_spearman": 0.39449647017253975,
+        "median_monotonicity": 0.0016529927656306837,
+        "direction_consistency": 0.8333333333333334,
+        "bearings_meaningful": 3,
+        "ranking_score": 0.35012793734731257,
+        "per_bearing_spearman": {
+          "Bearing1_1": 0.534694033610492,
+          "Bearing1_2": -0.03322358403510993,
+          "Bearing2_1": 0.6768673953758035,
+          "Bearing2_2": 0.5770207008801148,
+          "Bearing3_1": 0.2542989067345875,
+          "Bearing3_2": 0.09467910511460376
+        }
+      },
+      "recommendation_status": "secondary_candidate"
+    },
+    {
+      "candidate_feature": "std",
+      "channel": "horizontal",
+      "feature_col": "horizontal_std",
+      "rank": 11,
+      "strengths": [
+        "meaningful trend on 4/6 bearings",
+        "late-stage sensitivity observed",
+        "physically interpretable vibration energy/amplitude measure"
+      ],
+      "weaknesses": [
+        "direction mixed/inconsistent (mostly_increasing)"
+      ],
+      "cross_bearing_evidence": {
+        "median_spearman": 0.20593852221278725,
+        "median_abs_spearman": 0.3763648103253808,
+        "median_monotonicity": 0.010134048677945894,
+        "direction_consistency": 0.6666666666666666,
+        "bearings_meaningful": 4,
+        "ranking_score": 0.31621364244355266,
+        "per_bearing_spearman": {
+          "Bearing1_1": 0.8617759006233524,
+          "Bearing1_2": 0.09066607560353634,
+          "Bearing2_1": 0.32121096882203815,
+          "Bearing2_2": 0.7977656795595793,
+          "Bearing3_1": -0.4315186518287235,
+          "Bearing3_2": -0.14501690913981272
+        }
+      },
+      "recommendation_status": "secondary_candidate"
+    },
+    {
+      "candidate_feature": "rms",
+      "channel": "horizontal",
+      "feature_col": "horizontal_rms",
+      "rank": 12,
+      "strengths": [
+        "meaningful trend on 4/6 bearings",
+        "late-stage sensitivity observed",
+        "physically interpretable vibration energy/amplitude measure"
+      ],
+      "weaknesses": [
+        "direction mixed/inconsistent (mostly_increasing)"
+      ],
+      "cross_bearing_evidence": {
+        "median_spearman": 0.2044947990512906,
+        "median_abs_spearman": 0.3721202931496625,
+        "median_monotonicity": 0.014639383604900847,
+        "direction_consistency": 0.6666666666666666,
+        "bearings_meaningful": 4,
+        "ranking_score": 0.3156656572865337,
+        "per_bearing_spearman": {
+          "Bearing1_1": 0.861551390137276,
+          "Bearing1_2": 0.0879276021517991,
+          "Bearing2_1": 0.3210619959507821,
+          "Bearing2_2": 0.7977332061767315,
+          "Bearing3_1": -0.4231785903485429,
+          "Bearing3_2": -0.1435042671396966
+        }
+      },
+      "recommendation_status": "secondary_candidate"
+    },
+    {
+      "candidate_feature": "crest_factor",
+      "channel": "horizontal",
+      "feature_col": "horizontal_crest_factor",
+      "rank": 13,
+      "strengths": [
+        "direction consistent (mostly_increasing)",
+        "moderate/low noise (median CV=0.308)",
+        "late-stage sensitivity observed",
+        "captures peak relative to energy (impulsiveness)"
+      ],
+      "weaknesses": [
+        "meaningful trend on only 3/6 bearings",
+        "weak median |Spearman|=0.298",
+        "unstable when RMS is small or peaks are intermittent"
+      ],
+      "cross_bearing_evidence": {
+        "median_spearman": 0.2978220006938287,
+        "median_abs_spearman": 0.2978220006938287,
+        "median_monotonicity": 0.0003876780226993804,
+        "direction_consistency": 1.0,
+        "bearings_meaningful": 3,
+        "ranking_score": 0.3095461274782738,
+        "per_bearing_spearman": {
+          "Bearing1_1": 0.6999690427204845,
+          "Bearing1_2": 0.3044540396356135,
+          "Bearing2_1": 0.4194390709527343,
+          "Bearing2_2": 0.29118996175204387,
+          "Bearing3_1": 0.1860988725705094,
+          "Bearing3_2": 0.2670609746362547
+        }
+      },
+      "recommendation_status": "secondary_candidate"
+    },
+    {
+      "candidate_feature": "crest_factor",
+      "channel": "vertical",
+      "feature_col": "vertical_crest_factor",
+      "rank": 14,
+      "strengths": [
+        "direction consistent (mostly_increasing)",
+        "late-stage sensitivity observed",
+        "captures peak relative to energy (impulsiveness)"
+      ],
+      "weaknesses": [
+        "meaningful trend on only 3/6 bearings",
+        "weak median |Spearman|=0.274",
+        "unstable when RMS is small or peaks are intermittent"
+      ],
+      "cross_bearing_evidence": {
+        "median_spearman": 0.27438710244785025,
+        "median_abs_spearman": 0.27438710244785025,
+        "median_monotonicity": 0.002377612050505796,
+        "direction_consistency": 1.0,
+        "bearings_meaningful": 3,
+        "ranking_score": 0.30259007114299924,
+        "per_bearing_spearman": {
+          "Bearing1_1": 0.4266164133545925,
+          "Bearing1_2": 0.04946497406138461,
+          "Bearing2_1": 0.30811241880772183,
+          "Bearing2_2": 0.366908575196432,
+          "Bearing3_1": 0.2406617860879787,
+          "Bearing3_2": 0.10328816254513719
+        }
+      },
+      "recommendation_status": "secondary_candidate"
+    },
+    {
+      "candidate_feature": "std",
+      "channel": "vertical",
+      "feature_col": "vertical_std",
+      "rank": 15,
+      "strengths": [
+        "late-stage sensitivity observed",
+        "physically interpretable vibration energy/amplitude measure"
+      ],
+      "weaknesses": [
+        "meaningful trend on only 3/6 bearings",
+        "direction mixed/inconsistent (mixed)"
+      ],
+      "cross_bearing_evidence": {
+        "median_spearman": 0.21769628372400346,
+        "median_abs_spearman": 0.3380225709688831,
+        "median_monotonicity": 0.025420204470629006,
+        "direction_consistency": 0.5,
+        "bearings_meaningful": 3,
+        "ranking_score": 0.2765172844135405,
+        "per_bearing_spearman": {
+          "Bearing1_1": 0.4403607950740268,
+          "Bearing1_2": -0.23568434686373935,
+          "Bearing2_1": 0.5149035088777419,
+          "Bearing2_2": 0.5316642267383559,
+          "Bearing3_1": -0.004968227626019875,
+          "Bearing3_2": -0.06071856415976871
+        }
+      },
+      "recommendation_status": "secondary_candidate"
+    },
+    {
+      "candidate_feature": "rms",
+      "channel": "vertical",
+      "feature_col": "vertical_rms",
+      "rank": 16,
+      "strengths": [
+        "late-stage sensitivity observed",
+        "physically interpretable vibration energy/amplitude measure"
+      ],
+      "weaknesses": [
+        "meaningful trend on only 3/6 bearings",
+        "direction mixed/inconsistent (mixed)"
+      ],
+      "cross_bearing_evidence": {
+        "median_spearman": 0.21619172455219043,
+        "median_abs_spearman": 0.3374372812713652,
+        "median_monotonicity": 0.02562004699704128,
+        "direction_consistency": 0.5,
+        "bearings_meaningful": 3,
+        "ranking_score": 0.27633235374019754,
+        "per_bearing_spearman": {
+          "Bearing1_1": 0.4396268299696191,
+          "Bearing1_2": -0.23524773257311132,
+          "Bearing2_1": 0.5148751618131708,
+          "Bearing2_2": 0.5322127898764965,
+          "Bearing3_1": -0.00724338086523822,
+          "Bearing3_2": -0.06064035919323112
+        }
+      },
+      "recommendation_status": "secondary_candidate"
+    }
+  ]
+}

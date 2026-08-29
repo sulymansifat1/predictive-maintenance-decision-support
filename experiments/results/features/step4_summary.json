@@ -1,0 +1,168 @@
+{
+  "step": 4,
+  "title": "Complete Learning-set degradation analysis",
+  "bearings_processed": [
+    "Bearing1_1",
+    "Bearing1_2",
+    "Bearing2_1",
+    "Bearing2_2",
+    "Bearing3_1",
+    "Bearing3_2"
+  ],
+  "measurements_per_bearing": {
+    "Bearing1_1": 2803,
+    "Bearing1_2": 871,
+    "Bearing2_1": 911,
+    "Bearing2_2": 797,
+    "Bearing3_1": 515,
+    "Bearing3_2": 1637
+  },
+  "total_measurements": 7534,
+  "feature_count": 18,
+  "invalid_files": [],
+  "missing_values": 0,
+  "top_candidate_features": [
+    "horizontal_kurtosis",
+    "vertical_kurtosis",
+    "horizontal_peak",
+    "horizontal_peak_to_peak",
+    "vertical_peak_to_peak"
+  ],
+  "strongest_cross_bearing_features": [
+    "horizontal_kurtosis",
+    "vertical_kurtosis",
+    "horizontal_min",
+    "horizontal_peak",
+    "horizontal_peak_to_peak"
+  ],
+  "recommended_channels": [
+    "vertical",
+    "horizontal"
+  ],
+  "degradation_onset_observations": {
+    "Bearing1_1": {
+      "feature_col": "horizontal_rms",
+      "onset_measurement_index": 1367,
+      "onset_elapsed_seconds": 13660.0,
+      "onset_fraction_of_life": 0.4875089221984297,
+      "baseline": 0.38259736469221894,
+      "threshold": 0.4228269548863122,
+      "rule": "rolling_median_then_baseline_plus_3scale_for_5_points_after_early_window",
+      "status": "estimated"
+    },
+    "Bearing1_2": {
+      "feature_col": "horizontal_rms",
+      "onset_measurement_index": 786,
+      "onset_elapsed_seconds": 7850.0,
+      "onset_fraction_of_life": 0.9022988505747126,
+      "baseline": 0.3467526411444114,
+      "threshold": 0.37701282558968885,
+      "rule": "rolling_median_then_baseline_plus_3scale_for_5_points_after_early_window",
+      "status": "estimated"
+    },
+    "Bearing2_1": {
+      "feature_col": "horizontal_rms",
+      "onset_measurement_index": 167,
+      "onset_elapsed_seconds": 1660.0,
+      "onset_fraction_of_life": 0.1824175824175824,
+      "baseline": 0.5011132396038345,
+      "threshold": 0.5458342743381052,
+      "rule": "rolling_median_then_baseline_plus_3scale_for_5_points_after_early_window",
+      "status": "estimated"
+    },
+    "Bearing2_2": {
+      "feature_col": "horizontal_rms",
+      "onset_measurement_index": 205,
+      "onset_elapsed_seconds": 2040.0,
+      "onset_fraction_of_life": 0.2562814070351759,
+      "baseline": 0.3421140965790872,
+      "threshold": 0.36038628171958076,
+      "rule": "rolling_median_then_baseline_plus_3scale_for_5_points_after_early_window",
+      "status": "estimated"
+    },
+    "Bearing3_1": {
+      "feature_col": "horizontal_rms",
+      "onset_measurement_index": 493,
+      "onset_elapsed_seconds": 4920.0,
+      "onset_fraction_of_life": 0.9571984435797666,
+      "baseline": 0.4606410054885474,
+      "threshold": 0.5295082494918729,
+      "rule": "rolling_median_then_baseline_plus_3scale_for_5_points_after_early_window",
+      "status": "estimated"
+    },
+    "Bearing3_2": {
+      "feature_col": "horizontal_rms",
+      "onset_measurement_index": 1604,
+      "onset_elapsed_seconds": 16030.0,
+      "onset_fraction_of_life": 0.9798288508557457,
+      "baseline": 0.4073100405595534,
+      "threshold": 0.47640174963108417,
+      "rule": "rolling_median_then_baseline_plus_3scale_for_5_points_after_early_window",
+      "status": "estimated"
+    }
+  },
+  "final_stage_observations": {
+    "Bearing1_1": {
+      "feature_col": "horizontal_rms",
+      "last_10pct_mean": 1.8295599489245937,
+      "prev_10pct_mean": 1.0801289158219816,
+      "relative_increase_last_vs_prev": 0.6938348026099206,
+      "rapid_deterioration_evidence": true,
+      "rule": "last_10pct_mean >= 1.25 * previous_10pct_mean on feature",
+      "status": "ok"
+    },
+    "Bearing1_2": {
+      "feature_col": "horizontal_rms",
+      "last_10pct_mean": 0.871693101863024,
+      "prev_10pct_mean": 0.3545438507826792,
+      "relative_increase_last_vs_prev": 1.4586326908186487,
+      "rapid_deterioration_evidence": true,
+      "rule": "last_10pct_mean >= 1.25 * previous_10pct_mean on feature",
+      "status": "ok"
+    },
+    "Bearing2_1": {
+      "feature_col": "horizontal_rms",
+      "last_10pct_mean": 0.8749931988479787,
+      "prev_10pct_mean": 0.5992585010442154,
+      "relative_increase_last_vs_prev": 0.4601264684994741,
+      "rapid_deterioration_evidence": true,
+      "rule": "last_10pct_mean >= 1.25 * previous_10pct_mean on feature",
+      "status": "ok"
+    },
+    "Bearing2_2": {
+      "feature_col": "horizontal_rms",
+      "last_10pct_mean": 0.853893133924104,
+      "prev_10pct_mean": 0.602923658277594,
+      "relative_increase_last_vs_prev": 0.41625415125269544,
+      "rapid_deterioration_evidence": true,
+      "rule": "last_10pct_mean >= 1.25 * previous_10pct_mean on feature",
+      "status": "ok"
+    },
+    "Bearing3_1": {
+      "feature_col": "horizontal_rms",
+      "last_10pct_mean": 0.5641209135670526,
+      "prev_10pct_mean": 0.26785337847685364,
+      "relative_increase_last_vs_prev": 1.1060810088523887,
+      "rapid_deterioration_evidence": true,
+      "rule": "last_10pct_mean >= 1.25 * previous_10pct_mean on feature",
+      "status": "ok"
+    },
+    "Bearing3_2": {
+      "feature_col": "horizontal_rms",
+      "last_10pct_mean": 0.4627060912922359,
+      "prev_10pct_mean": 0.3081893261220297,
+      "relative_increase_last_vs_prev": 0.5013696194949471,
+      "rapid_deterioration_evidence": true,
+      "rule": "last_10pct_mean >= 1.25 * previous_10pct_mean on feature",
+      "status": "ok"
+    }
+  },
+  "smoothing": {
+    "method": "rolling_median",
+    "window_measurements": 21,
+    "applies_to": "exploratory_plots_only"
+  },
+  "early_late_frac": 0.1,
+  "all_bearings_successful": true,
+  "next_step": "Define a transparent health indicator from robust amplitude candidates on Learning_set only; do not generate RUL labels until HI review is complete."
+}

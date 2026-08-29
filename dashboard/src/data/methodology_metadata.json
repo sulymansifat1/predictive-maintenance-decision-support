@@ -1,0 +1,47 @@
+{
+  "project_title": "AI-Driven Predictive Maintenance Decision Support for Rolling Bearings",
+  "pipeline_stages": [
+    {
+      "stage_id": 1,
+      "name": "Raw Vibration Signal Ingestion",
+      "description": "Continuous high-frequency (25.6 kHz) horizontal and vertical acceleration streams recorded at 10-second intervals."
+    },
+    {
+      "stage_id": 2,
+      "name": "Feature Extraction & Scaling",
+      "description": "Computation of 6 statistical vibration features and robust z-score standardization fitted strictly on the development cohort."
+    },
+    {
+      "stage_id": 3,
+      "name": "Health Indicator Construction (HI-B)",
+      "description": "Exponential Mahalanobis-based baseline distance transformation mapping non-monotonic features to a robust degradation index."
+    },
+    {
+      "stage_id": 4,
+      "name": "Temporal Windowing & LSTM RUL Regression",
+      "description": "Sliding sequence window (W=60 measurements = 10 min) fed to a 2-layer LSTM for continuous RUL prediction."
+    },
+    {
+      "stage_id": 5,
+      "name": "Empirical Uncertainty & Failure-Risk Modeling",
+      "description": "Quantification of residual error quantiles to derive non-parametric bounds and discrete failure risk P(RUL <= H)."
+    },
+    {
+      "stage_id": 6,
+      "name": "Cost-Parameterized Decision Engine",
+      "description": "Evaluation of candidate actions (Maintain Now, Maintain Later, Continue) to minimize expected operational cost."
+    }
+  ],
+  "dataset_info": {
+    "name": "PRONOSTIA / FEMTO Bearing Dataset",
+    "development_cohort": "Learning_set (6 bearings: 1_1, 1_2, 2_1, 2_2, 3_1, 3_2)",
+    "external_evaluation_cohort": "Full_Test_Set (11 run-to-failure bearings: 1_3..1_7, 2_3..2_7, 3_3)",
+    "quarantine_rule": "Strict freeze on development cohort prior to blind external evaluation."
+  },
+  "claim_guardrails": [
+    "All maintenance costs ($C_PM, C_CM, C_DT, C_PL$) are scenario-based illustrative parameters, not empirical industrial accounting data.",
+    "Simulated pre-failure intervention indicates that policy triggered before the recorded run-to-failure endpoint; it does not claim empirical counterfactual physical intervention.",
+    "Development-to-external generalization gap (+54.4 min MAE) reflects natural domain variance across operational regimes.",
+    "This software system is an academic Decision Support Prototype, not a certified autonomous safety shutdown controller."
+  ]
+}

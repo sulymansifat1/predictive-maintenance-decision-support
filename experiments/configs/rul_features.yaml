@@ -1,0 +1,151 @@
+# STEP 5 — RUL / Health Indicator feature configuration
+# Selection is based ONLY on STEP 4 Learning-set analysis.
+# Test_set and Full_Test_Set were NOT used for feature selection.
+
+dataset:
+  name: PRONOSTIA Learning_set
+  path: data/raw/PRONOSTIA/Learning_set
+  feature_table: experiments/results/features/pronostia_learning_features.csv
+  step4_report: experiments/results/features/STEP4_DEGRADATION_ANALYSIS.md
+  step4_ranking: experiments/results/features/feature_ranking.csv
+
+measurement_interval_seconds: 10
+
+selected_features:
+  - name: horizontal_kurtosis
+    channel: horizontal
+    expected_degradation_direction: increasing
+    role: primary
+    reason: >
+      STEP 4 rank #1. Meaningful increasing trend on 5/6 bearings;
+      highest median |Spearman| among ranked features; strong late-stage
+      sensitivity. Impulsive content indicator.
+    step4_evidence:
+      rank: 1
+      n_bearings_meaningful_trend: 5
+      median_abs_spearman: 0.441
+      direction: mostly_increasing
+
+  - name: horizontal_peak
+    channel: horizontal
+    expected_degradation_direction: increasing
+    role: primary
+    reason: >
+      STEP 4 rank #4. Absolute peak amplitude; physically interpretable;
+      meaningful trend on 4/6 bearings; consistent increasing direction.
+    step4_evidence:
+      rank: 4
+      n_bearings_meaningful_trend: 4
+      median_abs_spearman: 0.419
+      direction: mostly_increasing
+
+  - name: horizontal_peak_to_peak
+    channel: horizontal
+    expected_degradation_direction: increasing
+    role: primary
+    reason: >
+      STEP 4 rank #5. Peak-to-peak amplitude; closely related to peak but
+      uses full range; 4/6 meaningful trends; robust physical meaning.
+    step4_evidence:
+      rank: 5
+      n_bearings_meaningful_trend: 4
+      median_abs_spearman: 0.411
+      direction: mostly_increasing
+
+  - name: vertical_kurtosis
+    channel: vertical
+    expected_degradation_direction: increasing
+    role: primary
+    reason: >
+      STEP 4 rank #2. Vertical-channel impulsiveness; 4/6 meaningful
+      increasing trends; complements horizontal kurtosis.
+    step4_evidence:
+      rank: 2
+      n_bearings_meaningful_trend: 4
+      median_abs_spearman: 0.438
+      direction: mostly_increasing
+
+  - name: vertical_peak_to_peak
+    channel: vertical
+    expected_degradation_direction: increasing
+    role: primary
+    reason: >
+      STEP 4 rank #6. Vertical amplitude range; 3/6 meaningful trends;
+      provides multi-channel amplitude coverage without full 18-feature dump.
+    step4_evidence:
+      rank: 6
+      n_bearings_meaningful_trend: 3
+      median_abs_spearman: 0.405
+      direction: mostly_increasing
+
+  - name: horizontal_rms
+    channel: horizontal
+    expected_degradation_direction: increasing
+    role: supporting
+    reason: >
+      STEP 4 rank #12. Classical vibration energy measure; weaker and more
+      mixed than peak/kurtosis families but retained as a transparent
+      supporting energy feature (not used alone as the HI).
+    step4_evidence:
+      rank: 12
+      n_bearings_meaningful_trend: 4
+      median_abs_spearman: 0.372
+      direction: mostly_increasing
+      note: direction_consistency_only_0.67
+
+excluded_features:
+  - name: horizontal_mean
+    reason: STEP 4 — no meaningful degradation trend (0/6); extremely high CV.
+  - name: vertical_mean
+    reason: STEP 4 — no meaningful degradation trend (0/6); extremely high CV.
+  - name: vertical_rms
+    reason: Mixed direction consistency (0.5); weaker aggregate ranking.
+  - name: vertical_std
+    reason: Similar to vertical_rms; mixed consistency; redundant with RMS.
+  - name: horizontal_std
+    reason: Highly correlated with horizontal_rms; RMS retained as supporting.
+  - name: horizontal_min
+    reason: Decreasing with degradation; less standard as HI input; peak/ptp preferred.
+  - name: vertical_min
+    reason: Same as horizontal_min on vertical channel.
+  - name: horizontal_max
+    reason: Redundant with horizontal_peak / peak_to_peak.
+  - name: vertical_max
+    reason: Redundant with vertical peak/peak_to_peak families.
+  - name: vertical_peak
+    reason: vertical_peak_to_peak retained; avoid near-duplicate vertical peak pair.
+  - name: horizontal_crest_factor
+    reason: Weaker median |Spearman|; unstable when RMS small.
+  - name: vertical_crest_factor
+    reason: Weaker ranking; noisier impulsiveness ratio than kurtosis/peak.
+
+scaling:
+  default: RobustScaler
+  alternatives:
+    - StandardScaler
+  rule: >
+    Scaler parameters must be fit ONLY on designated training bearings within
+    each leave-one-bearing-out fold. Never fit on the held-out bearing or on
+    all six bearings before splitting.
+
+health_indicator:
+  orientation: healthy_high_near_1_degraded_low_near_0
+  candidates:
+    - HI_A_equal_weight_robust
+    - HI_B_train_percentile
+    - HI_C_monotonicity_weighted
+  notes:
+    - HI construction does not use RUL as an input.
+    - RUL is used only for post-hoc evaluation of constructed HIs.
+    - No supervised model is trained to build the HI.
+
+rul_target:
+  definition: >
+    For a complete run-to-failure trajectory with N measurements and
+    1-based measurement index t: RUL_measurements = N - t;
+    RUL_seconds = (N - t) * 10. Final measurement has RUL = 0.
+  failure_endpoint: last_measurement_of_complete_learning_trajectory
+  not_used:
+    - feature_threshold_failure
+    - HI_defined_endpoint
+    - arbitrary_RUL_clipping
