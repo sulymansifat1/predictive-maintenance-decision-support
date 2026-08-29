@@ -60,14 +60,14 @@ Maintenance Decision Optimization ──> Recommended Action & Timing
 
 ```mermaid
 flowchart LR
-    A[25.6 kHz Vibration] --> B[6-Channel Feature Extraction]
-    B --> C[Exponential Mahalanobis HI-B]
-    C --> D[2-Layer PyTorch LSTM]
-    D --> E[Empirical Residual Quantiles]
-    E --> F[Cumulative Failure Risk P(RUL ≤ H)]
-    F --> G[Parametric Cost Matrix]
-    G --> H[Expected-Cost Minimizer]
-    H --> I[Optimal Action: Maintain Now / Later]
+    A["25.6 kHz Vibration"] --> B["6-Channel Feature Extraction"]
+    B --> C["Exponential Mahalanobis HI-B"]
+    C --> D["2-Layer PyTorch LSTM"]
+    D --> E["Empirical Residual Quantiles"]
+    E --> F["Cumulative Failure Risk P(RUL ≤ H)"]
+    F --> G["Parametric Cost Matrix"]
+    G --> H["Expected-Cost Minimizer"]
+    H --> I["Optimal Action: Maintain Now / Later"]
 
     style A fill:#f8fafc,stroke:#94a3b8,stroke-width:1px
     style D fill:#eff6ff,stroke:#3b82f6,stroke-width:2px
@@ -223,7 +223,7 @@ predictive-maintenance-decision-support/
 │   │   └── baselines.py            # Mean, Linear, RF, and HistGradientBoosting
 │   ├── risk_model.py               # Empirical quantile residual uncertainty & risk CDF
 │   ├── cost_model.py               # Financial penalty formulations & scenarios
-│   ├── decision_engine.py          # Expected-cost minimization & sequential policy simulator
+│   ├── decision_engine.py          # Expected-cost minimization & sequential simulator
 │   └── pipeline.py                 # Unified end-to-end execution pipeline
 ├── experiments/
 │   ├── results/                    # Validated experimental metrics (CSV/JSON)
@@ -235,8 +235,8 @@ predictive-maintenance-decision-support/
 ├── tests/                          # 77 Pytest automated test suites
 ├── docs/                           # Documentation & architecture assets
 │   └── images/                     # Dashboard & publication screenshots
-├── PROJECT_REPORT.txt              # Comprehensive plain-text research report
-├── requirements.txt                # Python dependencies
+├── PROJECT_REPORT.txt              # Plain-text technical research report for LLM review
+├── requirements.txt                # Python scientific dependencies
 └── README.md                       # Main repository documentation
 ```
 
@@ -280,8 +280,6 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
 ---
 
 ## Reproducibility & Research Integrity
@@ -318,7 +316,6 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Development Tools
 Development assistance and code scaffolding:
-* **Cursor AI**
 * **Antigravity AI**
 
 ---
