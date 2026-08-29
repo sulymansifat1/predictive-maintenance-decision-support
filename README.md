@@ -2,6 +2,7 @@
 
 <div align="center">
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://predictive-maintenance-decision-sup-gules.vercel.app/)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -14,7 +15,7 @@
 
 *“From bearing degradation prediction to economically informed maintenance decisions.”*
 
-[Live Dashboard](#interactive-dashboard) • [Research Methodology](#research-pipeline) • [Experimental Results](#experimental-results) • [Quickstart](#how-to-run)
+[🚀 Live Web Dashboard](https://predictive-maintenance-decision-sup-gules.vercel.app/) • [Research Methodology](#research-pipeline) • [Experimental Results](#experimental-results) • [Quickstart](#how-to-run)
 
 </div>
 
@@ -183,7 +184,9 @@ Sequential simulation over 16,706 evaluation timestamps on 11 blind external bea
 
 ## Interactive Dashboard
 
-The repository includes a modern European industrial-tech web console designed for condition monitoring engineers:
+🔗 **Live Web Console:** [https://predictive-maintenance-decision-sup-gules.vercel.app/](https://predictive-maintenance-decision-sup-gules.vercel.app/)
+
+The web console is designed for condition monitoring engineers, featuring:
 
 <div align="center">
 
